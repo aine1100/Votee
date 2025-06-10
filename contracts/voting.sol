@@ -12,15 +12,9 @@ contract Voting {
     mapping(address => bool) public voters;
     uint public candidatesCount;
 
-    event votedEvent(uint indexed candidateId);
+    event Voted(uint indexed candidateId);
 
-    constructor() {
-        addCandidate("Rama");
-        addCandidate("Nick");
-        addCandidate("Jose");
-    }
-
-    function addCandidate(string memory _name) private {
+    function addCandidate(string memory _name) public {
         candidatesCount++;
         candidates[candidatesCount] = Candidate(candidatesCount, _name, 0);
     }
@@ -30,6 +24,6 @@ contract Voting {
         require(_candidateId > 0 && _candidateId <= candidatesCount, "Invalid candidate");
         voters[msg.sender] = true;
         candidates[_candidateId].voteCount++;
-        emit votedEvent(_candidateId);
+        emit Voted(_candidateId);
     }
 }
